@@ -1,0 +1,38 @@
+[project]
+name = "rbac"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.121.1",
+    "gunicorn>=23.0.0",
+    "httpx>=0.28.1",
+    "mypy>=1.17.0",
+    "pydantic>=2.12.4",
+    "pydantic-settings>=2.12.0",
+    "python-dotenv>=1.2.1",
+    "python-json-logger>=3.3.0",
+    "redis>=7.0.1",
+    "slowapi>=0.1.9",
+    "uvicorn>=0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy==1.17.0",
+    "pytest>=8.4.1",
+    "ruff==0.12.3",
+    "types-aiofiles>=24.1.0.20250809",
+]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+explicit_package_bases = true
+namespace_packages = true
+ignore_missing_imports = true
+
+[tool.ruff.lint]
+ignore = ["E501"]
+extend-select = ["E", "I", "F", "G", "N", "T201"]
+
